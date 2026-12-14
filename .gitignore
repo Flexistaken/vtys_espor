@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Office ve sistem geçici dosyaları
+~$*
+Thumbs.db
+desktop.ini
+
+# SQL Server veri ve yedek dosyaları
+*.mdf
+*.ldf
+*.bak

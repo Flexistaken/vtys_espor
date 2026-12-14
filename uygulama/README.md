@@ -11,6 +11,7 @@ Python + Tkinter arayüzü; veritabanına **pyodbc** ile bağlanır ve bütün v
 ## Çalıştırma
 ```
 python espor_app.py          # pencereyi açar
+python espor_app.py --sekme 4   # doğrudan 4. sayfayla açar
 python espor_app.py --test   # pencere açmadan bağlantıyı ve sorguları dener
 ```
 
@@ -18,11 +19,12 @@ python espor_app.py --test   # pencere açmadan bağlantıyı ve sorguları dene
 | Dosya | Görev |
 |---|---|
 | `db.py` | Bağlantı ve SQL çalıştırma; `mac_sonucu_gir` transaction örneği |
-| `sorgular.py` | "Raporlar" sekmesindeki ileri sorgular |
-| `espor_app.py` | Arayüz (4 sekme) |
+| `sorgular.py` | "Raporlar" sayfasındaki ileri sorgular |
+| `espor_app.py` | Arayüz: sol menü ve 5 sayfa |
 
-## Sekmeler
-1. **Maç Sonuçları** — `dbo.vw_MacSonuclari` view'ini turnuvaya göre listeler
-2. **Turnuvaya Takım Kaydı** — `dbo.sp_TurnuvayaTakimKaydet` saklı yordamını çağırır; hata mesajını gösterir
-3. **Maç Sonucu Gir** — skor ve turnuva sırasını tek transaction içinde yazar (hata olursa ROLLBACK)
-4. **Raporlar** — ileri sorguları çalıştırır, SQL metnini ve sonucunu gösterir
+## Sayfalar
+1. **Genel Bakış** — takım, oyuncu, turnuva sayıları ve toplam ödül; son sonuçlar, sıradaki maç, KDA'ya göre en iyi oyuncular
+2. **Maç Sonuçları** — `dbo.vw_MacSonuclari` view'ini turnuvaya göre listeler
+3. **Turnuvaya Takım Kaydı** — `dbo.sp_TurnuvayaTakimKaydet` saklı yordamını çağırır; hata mesajını gösterir
+4. **Maç Sonucu Gir** — skor ve turnuva sırasını tek transaction içinde yazar (hata olursa ROLLBACK)
+5. **Raporlar** — ileri sorguları çalıştırır, SQL metnini ve sonucunu gösterir

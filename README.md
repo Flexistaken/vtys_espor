@@ -65,12 +65,17 @@ python -m pip install -r uygulama/requirements.txt
 python uygulama/espor_app.py
 ```
 
-| Sekme | Veritabanında kullandığı |
+Arayüz krem-lacivert temalı, sol menülü beş sayfadan oluşur:
+
+| Sayfa | Veritabanında kullandığı |
 |---|---|
+| Genel Bakış | Sayılar, son sonuçlar, sıradaki maç, en iyi oyuncular (çok tablolu SELECT, COUNT, SUM) |
 | Maç Sonuçları | `vw_MacSonuclari` view'i |
 | Turnuvaya Takım Kaydı | `sp_TurnuvayaTakimKaydet` stored procedure'ü |
 | Maç Sonucu Gir | Transaction: skor ve turnuva sırası birlikte yazılır, hata olursa geri alınır |
 | Raporlar | İleri sorgular |
+
+![Genel Bakış](raporlar/ekran_goruntuleri/final/U01_GenelBakis.png)
 
 Bağlantı ayarı `uygulama/db.py` içindedir (varsayılan: `.\SQLEXPRESS`, Windows Authentication).
 

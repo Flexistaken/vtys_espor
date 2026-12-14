@@ -12,3 +12,6 @@ desktop.ini
 *.mdf
 *.ldf
 *.bak
+
+# Final rapor çalışma klasörü (hocanın şablonu ve taslaklar; yalnızca son PDF raporlar/ altına eklenir)
+final_rapor/

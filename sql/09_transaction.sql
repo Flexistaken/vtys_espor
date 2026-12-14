@@ -13,4 +13,43 @@
    ========================================================= */
 USE EsporTurnuvaDB;
 GO
+-- 1) Başlangıç durumu
+SELECT MacID, Asama, Takim1ID, Takim2ID, Skor1, Skor2 FROM Mac WHERE MacID = 10;
+SELECT TurnuvaID, TakimID, SonSira FROM TurnuvaKatilim WHERE TurnuvaID = 8;
+GO
+-- 2) Hatalı deneme: berabere skor
+BEGIN TRY
+    BEGIN TRANSACTION;
+        UPDATE TurnuvaKatilim SET SonSira = 1 WHERE TurnuvaID = 8 AND TakimID = 2;
+        UPDATE TurnuvaKatilim SET SonSira = 2 WHERE TurnuvaID = 8 AND TakimID = 1;
+        UPDATE Mac SET Skor1 = 2, Skor2 = 2 WHERE MacID = 10;
+    COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+    SELECT ERROR_NUMBER() AS HataNo, ERROR_MESSAGE() AS HataMesaji;
+END CATCH;
+SELECT MacID, Asama, Takim1ID, Takim2ID, Skor1, Skor2 FROM Mac WHERE MacID = 10;
+SELECT TurnuvaID, TakimID, SonSira FROM TurnuvaKatilim WHERE TurnuvaID = 8;
+GO
+
+-- 3) Başarılı deneme:
+BEGIN TRY
+    BEGIN TRANSACTION;
+        UPDATE TurnuvaKatilim SET SonSira = 1 WHERE TurnuvaID = 8 AND TakimID = 2;
+        UPDATE TurnuvaKatilim SET SonSira = 2 WHERE TurnuvaID = 8 AND TakimID = 1;
+        UPDATE Mac SET Skor1 = 3, Skor2 = 2 WHERE MacID = 10;
+    COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+    SELECT ERROR_NUMBER() AS HataNo, ERROR_MESSAGE() AS HataMesaji;
+END CATCH;
+SELECT MacID, Asama, Takim1ID, Takim2ID, Skor1, Skor2 FROM Mac WHERE MacID = 10;
+SELECT TurnuvaID, TakimID, SonSira FROM TurnuvaKatilim WHERE TurnuvaID = 8;
+GO
+-- 4) Geri alma
+UPDATE Mac SET Skor1 = NULL, Skor2 = NULL WHERE MacID = 10;
+UPDATE TurnuvaKatilim SET SonSira = NULL WHERE TurnuvaID = 8;
+GO
 

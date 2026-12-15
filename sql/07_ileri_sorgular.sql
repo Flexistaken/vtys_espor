@@ -9,7 +9,14 @@
    Raporda her sorgu için: amaç, SQL kodu, sonuç açıklaması, SSMS ekran görüntüsü.
    Sunumda bu sorgular SSMS'te canlı gösterilecek ve açıklanacak.
    ---------------------------------------------------------
-   Kurallar: her sorgunun üstüne "-- Q1: En az 3 takımın katıldığı turnuvalar ve takım başına düşen ödül
+   Kurallar: her sorgunun üstüne "-- Q1: kısa açıklama" satırı; tablo/sütun adları şemadakiyle birebir.
+   Bitince her sorguyu uygulama/sorgular.py içindeki RAPORLAR sözlüğüne de ekle (Raporlar sekmesi).
+   Örnek veri: 00 -> 01 -> 05 -> 02 -> 03 sırasıyla kurulmuş temiz veritabanı.
+   ========================================================= */
+USE EsporTurnuvaDB;
+GO
+
+-- Q1: En az 3 takımın katıldığı turnuvalar ve takım başına düşen ödül
 SELECT tu.TurnuvaAdi, o.OyunAdi,
        COUNT(tk.TakimID) AS TakimSayisi,
        tu.OdulHavuzu,

@@ -17,7 +17,7 @@ E-spor turnuvalarındaki oyunları, takımları, oyuncuları, koçları, turnuva
 | `uygulama/` | Python + Tkinter masaüstü uygulaması |
 | `Uygulamayi_Ac.bat` | Uygulamayı çift tıklayarak açar |
 | `diyagram/` | ER diyagramı (Crow's Foot gösterimi) |
-| `raporlar/` | Ara Rapor 1, Ara Rapor 2 ve raporlardaki SSMS ekran görüntüleri |
+| `raporlar/` | Ara Rapor 1, Ara Rapor 2, Final Raporu ve raporlardaki ekran görüntüleri |
 
 ## Veritabanı
 
@@ -83,3 +83,4 @@ Bağlantı ayarı `uygulama/db.py` içindedir (varsayılan: `.\SQLEXPRESS`, Wind
 
 - [Ara Rapor 1](raporlar/Ara_Rapor_1.pdf): proje tanımı, tablolar, örnek veri, normalizasyon
 - [Ara Rapor 2](raporlar/Ara_Rapor_2.pdf): DDL ve DML sorguları
+- [Final Raporu](raporlar/Final_Rapor.pdf): ileri sorgular, view, saklı yordam, transaction ve uygulama

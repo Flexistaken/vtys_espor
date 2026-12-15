@@ -28,7 +28,7 @@ ENT = {
         ("", "Tur", "NVARCHAR(20)"), ("", "TakimBasinaOyuncu", "TINYINT")]),
     "Turnuva": ((11.2, 12.0), [
         ("PK", "TurnuvaID", "INT"), ("UQ", "TurnuvaAdi", "NVARCHAR(80)"), ("FK", "OyunID", "INT"),
-        ("", "BaslangicTarihi", "DATE"), ("", "BitisTarihi", "DATE"), ("", "Sehir", "NVARCHAR(40)"),
+        ("", "BaslangicTarihi", "DATE"), ("", "BitisTarihi", "DATE"), ("", "Sehir", "NVARCHAR(60)"),
         ("", "OdulHavuzu", "DECIMAL(12,2)")]),
     "Mac": ((16.8, 12.0), [
         ("PK", "MacID", "INT"), ("FK", "TurnuvaID", "INT"), ("FK", "Takim1ID", "INT"),
@@ -49,7 +49,8 @@ ENT = {
         ("", "Olum", "SMALLINT"), ("", "Asist", "SMALLINT"), ("", "Hasar", "INT")]),
     "Takim": ((2.9, 3.0), [
         ("PK", "TakimID", "INT"), ("UQ", "TakimAdi", "NVARCHAR(50)"), ("UQ", "KisaAd", "NVARCHAR(5)"),
-        ("", "Ulke", "NVARCHAR(40)"), ("", "KurulusYili", "SMALLINT")]),
+        ("", "Ulke", "NVARCHAR(40)"), ("", "KurulusYili", "SMALLINT"),
+        ("", "WebSitesi", "NVARCHAR(100) NULL")]),
 }
 
 BOX = {}  # ad -> (sol, sag, ust, alt)
